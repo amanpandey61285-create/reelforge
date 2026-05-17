@@ -1,0 +1,121 @@
+// Version: 1.0.0
+type Category__623475982 = Category__936342486;
+type Category__936342486 =
+  {
+    #AfterEffectsPacks;
+    #CapCutTemplates;
+    #CinematicPacks;
+    #MotionGraphics;
+    #PaperEffects;
+    #PremiereProTemplates;
+    #ReelTransitions;
+    #SoundFX;
+    #TextAnimations;
+    #ViralPresets;
+    #YouTubeAssets
+  };
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__671167343 = Blob;
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MonthlyDownloadTracker__596374792 = {var count : Nat; var month : Nat};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type StripeConfiguration__87721349 =
+  {allowedCountries : [Text]; secretKey : Text};
+type TemplateId__141868339 = Nat;
+type TemplateId__145722727 = TemplateId__141868339;
+type TemplateInternal__184798186 =
+  {
+    category : Category__623475982;
+    createdAt : Timestamp__980278856;
+    creatorId : UserId__681986602;
+    description : Text;
+    var downloadCount : Nat;
+    fileAssetBlob : ExternalBlob__671167343;
+    id : TemplateId__145722727;
+    var isApproved : Bool;
+    var likeCount : Nat;
+    previewVideoUrl : Text;
+    tags : [Text];
+    templateType : Text;
+    thumbnailBlob : ExternalBlob__671167343;
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__778030842 = Timestamp__301639476;
+type Timestamp__980278856 = Timestamp__301639476;
+type UserId__1043627770 = UserId__158757552;
+type UserId__158757552 = Principal;
+type UserId__681986602 = UserId__158757552;
+type UserProfileInternal__580074259 =
+  {
+    var avatarUrl : Text;
+    var bio : Text;
+    createdAt : Timestamp__778030842;
+    principal : UserId__1043627770;
+    var role : UserRole__41952412;
+    var totalDownloads : Nat;
+    var totalLikes : Nat;
+    var username : Text
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+type UserRole__41952412 = {#Admin; #Creator; #Free; #Lifetime; #Pro};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable bookmarks :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        Set__532252804<TemplateId__141868339>>;
+      var size : Nat__490723111
+    };
+  stable downloadTrackers :
+    {
+      var root :
+        Node__46230540<UserId__158757552, MonthlyDownloadTracker__596374792>;
+      var size : Nat__490723111
+    };
+  stable likes :
+    {
+      var root :
+        Node__46230540<TemplateId__141868339,
+                        Set__532252804<UserId__158757552>>;
+      var size : Nat__490723111
+    };
+  stable state : {var nextTemplateId : Nat};
+  stable var stripeConfiguration : ?StripeConfiguration__87721349;
+  stable templates :
+    {
+      var root :
+        Node__46230540<TemplateId__141868339, TemplateInternal__184798186>;
+      var size : Nat__490723111
+    };
+  stable userProfiles :
+    {
+      var root :
+        Node__46230540<UserId__158757552, UserProfileInternal__580074259>;
+      var size : Nat__490723111
+    }
+};

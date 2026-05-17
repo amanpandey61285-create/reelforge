@@ -1,0 +1,196 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   Admin;
+   Creator;
+   Free;
+   Lifetime;
+   Pro;
+ };
+type UserProfileInput = 
+ record {
+   avatarUrl: text;
+   bio: text;
+   username: text;
+ };
+type UserProfile = 
+ record {
+   avatarUrl: text;
+   bio: text;
+   createdAt: Timestamp;
+   "principal": UserId;
+   role: UserRole;
+   totalDownloads: nat;
+   totalLikes: nat;
+   username: text;
+ };
+type UserId = principal;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type TemplateUploadInput = 
+ record {
+   category: Category;
+   description: text;
+   fileAssetBlob: ExternalBlob;
+   previewVideoUrl: text;
+   tags: vec text;
+   templateType: text;
+   thumbnailBlob: ExternalBlob;
+   title: text;
+ };
+type TemplateId = nat;
+type Template = 
+ record {
+   category: Category;
+   createdAt: Timestamp;
+   creatorId: UserId;
+   description: text;
+   downloadCount: nat;
+   fileAssetBlob: ExternalBlob;
+   id: TemplateId;
+   isApproved: bool;
+   likeCount: nat;
+   previewVideoUrl: text;
+   tags: vec text;
+   templateType: text;
+   thumbnailBlob: ExternalBlob;
+   title: text;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type SortOrder = 
+ variant {
+   MostLiked;
+   Newest;
+   Trending;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type SearchFilter = 
+ record {
+   category: opt Category;
+   keyword: opt text;
+   sortOrder: SortOrder;
+ };
+type ExternalBlob = blob;
+type CreatorStats = 
+ record {
+   approvedTemplates: nat;
+   totalDownloads: nat;
+   totalLikes: nat;
+   totalTemplates: nat;
+ };
+type Category = 
+ variant {
+   AfterEffectsPacks;
+   CapCutTemplates;
+   CinematicPacks;
+   MotionGraphics;
+   PaperEffects;
+   PremiereProTemplates;
+   ReelTransitions;
+   SoundFX;
+   TextAnimations;
+   ViralPresets;
+   YouTubeAssets;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  approveTemplate: (id: TemplateId) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  bookmarkTemplate: (id: TemplateId) -> ();
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  deleteTemplate: (id: TemplateId) -> ();
+  downloadTemplate: (id: TemplateId) -> (ExternalBlob);
+  getAllTemplates: () -> (vec Template) query;
+  getAllUsers: () -> (vec UserProfile) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getCreatorStats: (creatorId: UserId) -> (opt CreatorStats) query;
+  getMyBookmarks: () -> (vec Template) query;
+  getPendingTemplates: () -> (vec Template) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  getTemplate: (id: TemplateId) -> (opt Template) query;
+  getTemplatesByCreator: (creatorId: UserId) -> (vec Template) query;
+  getUserProfile: (user: UserId) -> (opt UserProfile) query;
+  hasBookmarked: (id: TemplateId) -> (bool) query;
+  hasLiked: (id: TemplateId) -> (bool) query;
+  initSampleData: () -> (nat);
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  likeTemplate: (id: TemplateId) -> ();
+  saveCallerUserProfile: (input: UserProfileInput) -> ();
+  searchTemplates: (filter: SearchFilter) -> (vec Template) query;
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  unbookmarkTemplate: (id: TemplateId) -> ();
+  unlikeTemplate: (id: TemplateId) -> ();
+  updateUserRole: (user: UserId, role: UserRole) -> ();
+  uploadTemplate: (input: TemplateUploadInput) -> (TemplateId);
+}

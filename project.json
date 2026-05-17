@@ -1,0 +1,27 @@
+{
+  "overview": "ReelForge is a premium SaaS marketplace for video creators to discover, download, and sell high-quality editing templates including motion graphics, reel transitions, cinematic overlays, presets, and more. Features subscription tiers, creator profiles, and an admin dashboard.",
+  "features": [
+    "Premium template library with 11+ categories",
+    "Video preview on hover for templates",
+    "Subscription plans (Free/Pro/Lifetime)",
+    "Creator dashboard with upload and analytics",
+    "Admin dashboard for template and user management",
+    "Glassmorphism dark UI with neon blue/purple gradients",
+    "Internet Identity authentication",
+    "Stripe payment integration",
+    "Drag-and-drop template uploads",
+    "Search and filter by category/type"
+  ],
+  "category": "marketplace",
+  "tags": [
+    "creator-tools",
+    "video-editing",
+    "templates",
+    "marketplace",
+    "saas",
+    "motion-graphics",
+    "reels",
+    "dark-theme"
+  ],
+  "last_updated": "2026-05-17T04:51:43.656Z"
+}
